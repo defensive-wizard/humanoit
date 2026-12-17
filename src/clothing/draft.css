@@ -65,7 +65,6 @@
   .draft-value input{width:50px}
   .draft-row button.secondary.small{padding:0 5px;font-size:11px}
   .draft-row button.link .ic{display:none}
-  .draft-row:has([aria-label="Seam break length percent"]) input{width:40px}
   .draft-toolbar button{height:28px}
   .draft-toolbar button span{display:none}
   .draft-row,.draft-foot{gap:4px}

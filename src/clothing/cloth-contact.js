@@ -205,18 +205,28 @@ function treeFor(surface){
 // Reuse the same refitted lower-layer BVH for the display pass.
 export function layerTree(cloth){return treeFor(cloth)}
 
+// Skin colliders by topology, then by vertex buffer. Fitting alternates
+// between the rest and posed buffers of one body, and several callers wrap
+// the same triangles in a fresh object, so a single entry per body object
+// rebuilt a full-body tree on almost every call. Entries go away with their
+// buffers.
 const skinCache=new WeakMap()
+function cachedSkin(indices,positions){
+  return skinCache.get(indices)?.get(positions)
+}
 // Call this once after posing the avatar. Reuse the resulting collider list
 // across garments or steps until the next pose. No body buffer is modified.
 export function bodyColliders(body,frame){
   const r=frame?.refinement
   const positions=r?.positions??frame?.positions,indices=r?.triangles??body?.triangles
   if(!positions||!indices?.length)return []
-  let mesh=skinCache.get(body)
-  if(!mesh||mesh.positions!==positions||mesh.indices!==indices){
+  let mesh=cachedSkin(indices,positions)
+  if(!mesh){
     mesh={positions,indices,skin:true}
     mesh.tree=treeFor(mesh)
-    skinCache.set(body,mesh)
+    let byBuffer=skinCache.get(indices)
+    if(!byBuffer)skinCache.set(indices,byBuffer=new WeakMap())
+    byBuffer.set(positions,mesh)
   }else mesh.tree.refit()
   return [mesh]
 }
@@ -242,8 +252,8 @@ export function releaseGripCollider(owner){localSkins.delete(owner)}
 export function gripCollider(body,frame,box,owner=body){
   const p=(frame.refinement??frame).positions,t=frame.refinement?.triangles??body.triangles
   if(!t?.length)return
-  const shared=skinCache.get(body)
-  if(shared?.indices===t&&shared.positions===p){
+  const shared=cachedSkin(t,p)
+  if(shared){
     shared.tree.refit()
     return shared.tree
   }

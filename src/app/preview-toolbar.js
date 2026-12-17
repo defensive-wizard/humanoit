@@ -103,7 +103,7 @@ export function previewToolbar(ctx,stage,viewport,host,rack){
     else ctx.motion.startRoutine()
   },'Activity','dynamic-toggle'),{'aria-label':'Dynamic'})
   const actions=div('floating preview-actions')
-  const bar=div('stage-bottom pg-scene-foot',div('floating zoom',minus,readout,plus),finder.toggle,mat,dynamic,toggle,actions)
+  const bar=div('stage-bottom pg-scene-foot with-dynamic',div('floating zoom',minus,readout,plus),finder.toggle,mat,dynamic,toggle,actions)
   stage.append(bar)
   let mounted
   function mount(){
@@ -124,7 +124,12 @@ export function previewToolbar(ctx,stage,viewport,host,rack){
     const view=current()
     view.update?.()
     const hidden=ctx.tab!=='Body'||ctx.s.engine!=='epic'||!!ctx.comparing||references.active
-    if(dynamic.hidden!==hidden)dynamic.hidden=hidden
+    if(dynamic.hidden!==hidden){
+      dynamic.hidden=hidden
+      // Compacts the neighbouring buttons (editor.css). A class rather than
+      // :has() keeps Chromium from re-checking the bar on every DOM change.
+      bar.classList.toggle('with-dynamic',!hidden)
+    }
     pressed(dynamic,ctx.motion.dynamic)
     const preparing=ctx.motion.dynamic&&ctx.motion.loading
     const live=ctx.motion.provisional

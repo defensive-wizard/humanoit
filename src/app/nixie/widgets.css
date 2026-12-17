@@ -566,8 +566,8 @@
 .readout input[type=number],.sk-row .readout input[type=number]{text-align:center;width:58px;background:transparent;box-shadow:none;padding:0;border:0;color:var(--ink);font:11.5px var(--mono)}
 .readout input:focus{outline:none}
 .readout:focus-within,.readout.pg-stepper:hover{border-color:var(--pg-accent)}
-.readout:has(input[type=number]:focus){background:var(--fill)}
-.pg-stepper-track:has(input[type=number]:focus) input[type=range]{pointer-events:none}
+.readout:has(>input[type=number]:focus),.readout.typing{background:var(--fill)}
+.readout.typing>.pg-stepper-track>input[type=range]{pointer-events:none}
 .readout .pg-stepper-arrow{height:100%;min-height:0;color:#998b80;background:none;padding:0}
 .pg-stepper-arrow .ic{width:12px}
 .pg-floating-panel{background:var(--paper);border:1px solid var(--pg-border-3);color:var(--ink);box-shadow:0 8px 30px #0008;border-radius:8px;inset:auto;margin:0;padding:0;width:min(258px,96vw);max-height:95dvh}

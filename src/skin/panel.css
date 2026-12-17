@@ -47,7 +47,7 @@ aside.sk-active>.skin-panel{overflow:auto;scrollbar-gutter:stable}
  .sk-switch{position:sticky;top:0;z-index:1;margin:0;padding:7px 15px;border-radius:0}
  aside.sk-active>.skin-panel{overflow:visible}
 }
-.tool-panel .subtabs:has([data-id="Skin"]){flex-wrap:nowrap;gap:1px}
-.tool-panel .subtabs:has([data-id="Skin"]) button{flex:1 1 auto;padding-inline:4px;font-size:11.5px}
+.tool-panel .subtabs.skin-tabs{flex-wrap:nowrap;gap:1px}
+.tool-panel .subtabs.skin-tabs button{flex:1 1 auto;padding-inline:4px;font-size:11.5px}
 
 .sk-intro .sk-packages[hidden]{display:none}

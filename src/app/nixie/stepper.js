@@ -8,6 +8,10 @@ export function stepper(track,value,units,label,nudge,unitsPerPixel){
   const field=div('pg-stepper-track',track,value,units)
   const box=div('readout pg-stepper',left,field,right)
   field.title='Drag to adjust · Shift for fine control · Click to type'
+  // Typing state for widgets.css. A class rather than :has(:focus) keeps
+  // Chromium from re-checking every slider on unrelated DOM changes.
+  value.addEventListener('focus',()=>box.classList.add('typing'))
+  value.addEventListener('blur',()=>box.classList.remove('typing'))
   track.addEventListener('pointerdown',e=>{
     if(e.button!==0||!e.isPrimary)return
     e.preventDefault()

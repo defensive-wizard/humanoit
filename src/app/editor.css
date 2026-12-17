@@ -214,17 +214,17 @@ button.tool[aria-pressed=true],button.secondary[aria-pressed=true],button.chip[a
 .stage-bottom .dynamic-toggle{height:26px;gap:4px;padding:0 7px;font:500 12px var(--pg-interface-font);color:var(--text);flex:none}
 .stage-bottom .dynamic-toggle[aria-pressed=true]{color:var(--accent);background:var(--soft);box-shadow:inset 0 0 0 1px var(--pg-accent)}
 @container stage (max-width:795px){
- .stage-bottom:has(.dynamic-toggle:not([hidden])) :is(.material button,.ref-toggle) span{display:none}
- .stage-bottom:has(.dynamic-toggle:not([hidden])) .material button{width:31px;padding:0}
+ .stage-bottom.with-dynamic :is(.material button,.ref-toggle) span{display:none}
+ .stage-bottom.with-dynamic .material button{width:31px;padding:0}
 }
 @container stage (max-width:545px){
- .stage-bottom:has(.dynamic-toggle:not([hidden])) .finder-toggle span{display:none}
- .stage-bottom:has(.dynamic-toggle:not([hidden])) .finder-toggle{width:26px;padding:0}
+ .stage-bottom.with-dynamic .finder-toggle span{display:none}
+ .stage-bottom.with-dynamic .finder-toggle{width:26px;padding:0}
 }
 @container stage (max-width:430px){
  .stage-bottom .dynamic-toggle span{display:none}
  .stage-bottom .dynamic-toggle{width:24px;padding:0}
- .stage-bottom:has(.dynamic-toggle:not([hidden])) .material button{width:22px}
+ .stage-bottom.with-dynamic .material button{width:22px}
 }
 .stage-bottom .ref-toggle{border-left:1px solid var(--pg-border-2);border-radius:0;padding:0 8px;height:24px;gap:5px;font:500 12px var(--pg-interface-font);color:var(--sub)}
 .stage-bottom .ref-toggle[aria-pressed=true]{color:var(--accent);background:var(--soft);border-radius:4px;box-shadow:inset 0 0 0 1px #845440}
@@ -369,7 +369,7 @@ button.danger{color:#ed8a7e}button.primary.danger{background:#ae3755;color:white
 .add-color{width:39px;border:1px solid var(--pg-border-3);margin-left:3px}
 .swatch[aria-pressed=true]{box-shadow:0 0 0 1px var(--fill),0 0 0 2px var(--accent)}
 @container controls (max-width:370px){
- .subtabs.dense button,.tool-panel .subtabs:has([data-id=Skin]) button{font-size:11px;padding-inline:2px}
+ .subtabs.dense button,.tool-panel .subtabs.skin-tabs button{font-size:11px;padding-inline:2px}
  .swatch{width:16px;height:18px}
  .add-color{width:26px}
  .param{--label:36%}
@@ -462,7 +462,7 @@ button.danger{color:#ed8a7e}button.primary.danger{background:#ae3755;color:white
  .gallery.collapsed .library-rail{flex-direction:row;border:0;flex:auto}
  .gallery.collapsed .library-entry{width:52px;margin:0}
  #app.no-library .workspace{grid-template-rows:1fr}
- .workspace:has(.gallery.collapsed){grid-template-rows:1fr auto}
+ .workspace:has(>.gallery.collapsed){grid-template-rows:1fr auto}
 }
 @media(max-width:760px) and (orientation:landscape){
  .gallery,.gallery.collapsed{display:none;position:absolute;inset:5px auto 5px 5px;width:min(430px,95vw)}
@@ -487,7 +487,7 @@ button.danger{color:#ed8a7e}button.primary.danger{background:#ae3755;color:white
 .face-plane,.face-grip{pointer-events:all;cursor:grab;touch-action:none}
 .face-plane{stroke-width:1.1;fill-opacity:.78}
 .face-grip{stroke:#3a2c36;stroke-width:.8}
-.face-part:is(.active,:hover) :is(.face-arc,.face-arrow),.face-plane:is(.active,:hover),.face-handles:has(.face-grip:is(:hover,.active)) .face-grip{fill:#ffeb42!important}
+.face-part:is(.active,:hover) :is(.face-arc,.face-arrow),.face-plane:is(.active,:hover),.face-handles:has(>.face-grip:is(:hover,.active)) .face-grip{fill:#ffeb42!important}
 .face-handles :active{cursor:grabbing}
 
 /* Search spans both pages and restores the selected page when cleared. */

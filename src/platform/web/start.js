@@ -23,11 +23,27 @@ async function control(){
   await Promise.race([ready(),new Promise((_,reject)=>setTimeout(()=>reject(Error('The browser could not start the local file service. Reload to retry.')),12000))])
 }
 
+// While the editor opens, its preview is only a backdrop for a modal setup
+// dialog (start.css). Mark that state with a class instead of a :has() rule,
+// which made Chromium restyle the whole editor on every DOM change. Dialogs
+// are appended to <body>; stop watching once the editor has opened.
+function trackStartupDialogs(root){
+  const observer=new MutationObserver(sync)
+  function sync(){
+    if(!root.classList.contains('opening'))return observer.disconnect()
+    const modal=[...document.body.children].some(element=>element.matches('dialog:modal'))
+    if(root.classList.contains('startup-dialog')!==modal)root.classList.toggle('startup-dialog',modal)
+  }
+  observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open','class']})
+  sync()
+}
+
 function showFrame(entry){
   const loading=document.getElementById('loading')
   if(entry==='editor'){
     const {root,header,nav,editor,presetPane,stage,layout}=editorFrame()
     root.classList.add('opening')
+    trackStartupDialogs(root)
     const brand=div('brand',attr(h('img'),{src:'./humanoit.png',alt:'',width:24,height:24}),
       h('strong','pg-brand-name','Humanoit',span('',' Editor')))
     const open=button('Open',()=>location.assign('./'),'FolderOpen','pg-app-btn','Open project')

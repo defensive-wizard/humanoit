@@ -39,8 +39,8 @@ export async function serveEditor(port,{server=webServer(),request=fetch,read=re
   return url
 }
 
-async function main(){
-  const port=editorPort(process.argv.slice(2))
+// Shared with the desktop launcher so both serve the same local build.
+export async function buildLocalEditor(){
   process.chdir(root)
   for(const dir of ['output','output/web']){
     try{if(await realpath(dir)!==resolve(dir))throw Error('Unexpected linked output directory '+dir)}
@@ -51,6 +51,11 @@ async function main(){
   // Use the web asset allowlist and verified downloads. Never mount public/
   // or serve the checkout, and remove stale files from the generated site.
   await build({mode:'web',build:{outDir:'output/web',emptyOutDir:true,copyPublicDir:false}})
+}
+
+async function main(){
+  const port=editorPort(process.argv.slice(2))
+  await buildLocalEditor()
   await serveEditor(port)
   console.log('Humanoit Editor at http://localhost:'+port+'/editor')
 }

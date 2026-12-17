@@ -1,0 +1,42 @@
+{
+  "applicationId": "dev.humanoit.desktop",
+  "version": "0.1.0",
+  "defaultMode": "window",
+  "documentRoot": "/resources/",
+  "url": "/",
+  "port": 0,
+  "enableServer": true,
+  "enableNativeAPI": true,
+  "enableExtensions": true,
+  "exportAuthInfo": false,
+  "tokenSecurity": "one-time",
+  "dataLocation": "system",
+  "storageLocation": "system",
+  "logging": {
+    "enabled": true,
+    "writeToLogFile": false
+  },
+  "nativeAllowList": [
+    "app.exit",
+    "app.broadcast",
+    "extensions.dispatch"
+  ],
+  "modes": {
+    "window": {
+      "title": "Humanoit",
+      "width": 1600,
+      "height": 960,
+      "minWidth": 1024,
+      "minHeight": 640,
+      "center": true,
+      "resizable": true,
+      "maximize": false,
+      "useSavedState": true,
+      "exitProcessOnClose": true,
+      "enableInspector": false,
+      "icon": "/resources/icon.png",
+      "newWindowPolicy": "system"
+    }
+  },
+  "extensions": []
+}

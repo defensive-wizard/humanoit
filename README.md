@@ -46,6 +46,8 @@ Open [localhost:5848/editor](http://localhost:5848/editor). The first setup down
 2. **Connect and download.** Verify the editor address in the approval window, choose **Allow connection**, review the listed packages and terms, then choose **Download**.
 3. Choose your Projects folder from **Open** or **Save As**. With **Remember this connection** enabled, Humanoit reconnects until you choose **Disconnect** in **Settings → Integrations → Companion**. If Companion stops, use the same command to start the installed copy.
 
+On Windows you can also run `npm run desktop` to open Humanoit in its own window. This starts and stops Companion for you. See the [desktop app guide](docs/desktop.md).
+
 [First launch and troubleshooting](docs/editor.md#first-launch) · [System requirements](docs/packages.md#what-a-new-computer-still-needs) · [What runs locally](docs/companion.md#what-runs-where)
 
 ## Your first character

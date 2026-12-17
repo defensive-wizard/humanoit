@@ -14,6 +14,8 @@ Except for the three Soft Porcelain maps, the grant excludes models, data, artwo
 | Scattering in `src/precision/` | [Separable SSS](public/licenses/SeparableSSS.txt) |
 | Bundled packages and fonts | [Dependency licenses](public/licenses/Dependencies.txt) |
 
+The optional Windows desktop shell downloads [Neutralinojs](https://github.com/neutralinojs/neutralinojs/blob/v6.11.0/LICENSE) and its [client library](https://github.com/neutralinojs/neutralino.js/blob/v6.11.0/LICENSE), both MIT licensed, to `%LOCALAPPDATA%\Humanoit\Desktop` on first launch. They are not part of the source, web build or Companion installer. The shell uses the WebView2 runtime installed with Windows.
+
 Companion includes dependency notices in `mcp/Dependencies.txt`, including the MIT and zlib notices for the pako compressor. Archives that bundle Node.js also include `bin/LICENSE`.
 
 ## Local inputs

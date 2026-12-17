@@ -42,3 +42,10 @@ test('the staged app runs the checkout host with this Node.js',async t=>{
   assert.deepEqual(config.nativeAllowList,['app.exit','app.broadcast','extensions.dispatch'])
   assert.equal(await readFile(join(app,'resources','js','neutralino.js'),'utf8'),'// synthetic client')
 })
+
+test('the desktop window asks WebView2 for the discrete GPU unless told not to',async()=>{
+  const {webviewEnv}=await import('../../desktop/launch.mjs')
+  assert.equal(webviewEnv({}).WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS,'--force_high_performance_gpu')
+  assert.equal(webviewEnv({WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS:'--foo'}).WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS,'--foo --force_high_performance_gpu')
+  assert.equal(webviewEnv({},false).WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS,undefined)
+})

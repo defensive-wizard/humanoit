@@ -22,6 +22,7 @@ In the window, choose **Connect** and then **Allow connection** the first time, 
 | `npm run desktop` | Download the runtime if needed, rebuild if the sources changed and open the window |
 | `npm run desktop -- --rebuild` | Rebuild the editor first |
 | `npm run desktop -- --wait` | Keep the terminal attached and print Neutralinojs output until the window closes |
+| `npm run desktop -- --integrated-gpu` | Render on the power-saving GPU, for example to save battery |
 | `npm run desktop:setup` | Download, build and stage without opening the window |
 
 ## How it works
@@ -31,6 +32,8 @@ In the window, choose **Connect** and then **Allow connection** the first time, 
 3. The host serves the editor on `127.0.0.1:5848`, or on 5850 or 5872 if 5848 is taken. It starts Companion on `127.0.0.1:5868` as a child process. If Companion is already running, the host uses it and leaves it running afterwards.
 4. The window then opens the editor from that loopback address. Because this is one of the editor origins Companion already trusts, asset loading, the package service worker, Companion requests, its CORS checks, the approval pop-up and the MCP WebSocket ports work as they do in a browser.
 5. When you close the window, Neutralinojs exits and its connection to the host closes. The host stops the editor server and ends Companion along with any helper processes it started. Companion also exits on its own if the host stops unexpectedly.
+
+On laptops with two GPUs, WebView2 would otherwise render on the power-saving one. The launcher asks it for the discrete GPU, which keeps the 3D viewport smooth. Windows graphics settings cannot do this because every WebView2 app shares the same `msedgewebview2.exe` GPU process.
 
 The Neutralinojs native API is limited to what the start-up screen needs. The editor page does not receive Neutralinojs globals or a native API token.
 

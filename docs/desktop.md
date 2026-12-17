@@ -11,7 +11,7 @@ npm ci
 npm run desktop
 ```
 
-You can also double-click [`desktop/Humanoit Desktop.cmd`](../desktop/Humanoit%20Desktop.cmd) after running `npm ci` once.
+You can also double-click [`desktop/Humanoit Desktop.cmd`](../desktop/Humanoit%20Desktop.cmd) after running `npm ci` once. For a Desktop or Start menu shortcut, point it at that file and set **Run** to **Minimized** so its terminal stays out of the way. Only one Humanoit window runs at a time. Launching again brings the open window to the front.
 
 The first launch takes about a minute. It downloads the pinned Neutralinojs runtime (about 8 MB) from the publisher's GitHub releases, checks its size and SHA-256, and builds the editor. Later launches reuse the build until the editor sources change. To prepare everything without opening a window, run `npm run desktop:setup`.
 

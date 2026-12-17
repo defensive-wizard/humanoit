@@ -33,6 +33,17 @@ async function needsBuild(stamp){
   return (await readFile(stampFile,'utf8').catch(()=>''))!==stamp
 }
 
+// One window per user: a second launch brings the open window forward, so
+// closing either copy can never stop the Companion the other one uses.
+function focusRunningWindow(){
+  const script="$p=Get-Process humanoit-desktop -ErrorAction SilentlyContinue|Where-Object MainWindowHandle -ne 0|Select-Object -First 1;"+
+    "if(!$p){exit 1};(New-Object -ComObject WScript.Shell).AppActivate($p.Id)|Out-Null"
+  try{
+    execFileSync('powershell',['-NoProfile','-NonInteractive','-Command',script],{stdio:'ignore',windowsHide:true})
+    return true
+  }catch{return false}
+}
+
 export async function main(argv=process.argv.slice(2)){
   const flags=new Set(argv)
   for(const flag of flags)if(!['--rebuild','--setup','--wait'].includes(flag))throw Error(usage)
@@ -40,6 +51,7 @@ export async function main(argv=process.argv.slice(2)){
   const [major,minor]=process.versions.node.split('.').map(Number)
   if(major<22||major===22&&minor<12)throw Error('Humanoit needs Node.js 22.12 or newer.')
 
+  if(!flags.has('--setup')&&focusRunningWindow())return console.log('Humanoit is already open.')
   const paths=await ensureRuntime()
   const stamp=sourceStamp()
   if(flags.has('--rebuild')||await needsBuild(stamp)){
